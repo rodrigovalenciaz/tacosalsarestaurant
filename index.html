@@ -3,64 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Mobile Website</title>
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        header, footer {
-            background-color: #333;
-            color: #fff;
-            padding: 1em;
-            text-align: center;
-        }
-
-        nav {
-            background-color: #444;
-            padding: 0.5em;
-            text-align: center;
-        }
-
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            padding: 0.5em 1em;
-        }
-
-        main {
-            padding: 1em;
-        }
-    </style>
+    <title>Taco Salsa Mexican Restaurant</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
+    <!-- Header / NAV -->
     <header>
-        <h1>Your Mobile Website</h1>
+        <div class="nav">
+            <a href="index.html"><img src="/assets/uploads/taco-salsa-logo.png" alt="Company Logo" class="taco-salsa-logo"></a>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Menu</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <nav>
-        <a href="#">Home</a>
-        <a href="#">About</a>
-        <a href="#">Contact</a>
-    </nav>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Short, powerful statement</h1>
+            <p>What you do, for who, and who you help.</p>
+            <a href="#" class="btn">Menu</a> <!-- Order button-->
+        </div>
+    </section>
 
-    <main>
-        <section>
-            <h2>Welcome to Your Mobile Website</h2>
-            <p>This is the main content of your website. Keep it simple and mobile-friendly.</p>
-        </section>
+    <!-- Social Media -->
+    <section class="social-media">
+        <div class="container">
+            <h2>Find us</h2>
+            <div class="social-media-logos">
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+    </section>
 
-        <!-- Add more sections as needed -->
+    <!-- Menu Section -->
+    <section class="container menu">
+        <div class="menu-gallery">
+            <div id="menu-container"></div>
 
-    </main>
+            <button id="prevBtn">&larr;</button>
+            <button id="nextBtn">&rarr;</button>
+        </div>
 
+        <div class="pagination">
+            <span id="pageCounter"></span>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="container services">
+        <h2>Services we offer</h2>
+        <div class="service-grid">
+            <div class="service-item">Service feature 1</div>
+            <div class="service-item">Service feature 2</div>
+            <div class="service-item">Service feature 3</div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="container lead">
+        <div>
+            <h2>Call to action Button Order NOW</h2>
+            <p>Short, punchy description</p>
+            <a href="#" class="btn">Order Now</a>
+        </div>
+        <img src="" alt="">
+    </section>
+
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2024 Your Mobile Website. All rights reserved.</p>
+        <div class="footer-top">
+            <div class="taco-salsa-logo">LOGO</div>
+            <div>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Company</p> <!-- update here with llc name -->
+        </div>
     </footer>
+
+    <!-- <script>
+        function toggleNav() {
+            const nav = document.getElementById('navLinks');
+            if (nav.style.display === 'flex') {
+                nav.style.display = 'none';
+            } else {
+                nav.style.display = 'flex';
+            }
+        }
+    </script> -->
+
+    <script src="script.js"></script>
 
 </body>
 </html>

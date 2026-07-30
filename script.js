@@ -13,7 +13,16 @@ const imagesPerPage = 2;
 const container = document.getElementById("menu-container");
 const counter = document.getElementById("pageCounter");
 
-function renderPage(){
+const modal = document.getElementById("imageModal");
+const modalImg = document.getElementById("modalImg");
+const closeModal = document.getElementById("closeModal");
+
+const nextBtn = document.getElementById("nextBtn");
+const prevBtn = document.getElementById("prevBtn");
+
+const totalPages = Math.ceil(menuImages.length / imagesPerPage);
+
+function renderMenuPage(){
 
     container.innerHTML = "";
 
@@ -26,24 +35,44 @@ function renderPage(){
         img.alt = `Menu Page ${i + 1}`;
         img.className = "menu-image";
 
+        img.addEventListener("click", function () {
+            modal.style.display = "flex";
+            modalImg.src = img.src;
+            modalImg.alt = img.alt;
+        });
+
         container.appendChild(img);
     }
 
     counter.textContent = `Page ${currentPage + 1} of ${Math.ceil(menuImages.length / imagesPerPage)}`;
 }
 
-renderPage();
-
-nextBtn.onClick = function() {
-    if(currentPage < Math.ceil(menuImages.length/2)-1) {
-        currentPage++;
-        renderPage();
+nextBtn.addEventListener("click", function () {
+    currentPage++;
+    if (currentPage >= totalPages) {
+        currentPage = 0;
     }
-}
+    renderMenuPage();
+});
 
-prevBtn.onClick = function() {
-    if (currentPage > 0) {
-        currentPage--;
-        renderPage();
+prevBtn.addEventListener("click", function () {
+    currentPage--;
+    if (currentPage < 0) {
+        currentPage = totalPages - 1;
     }
-}
+    renderMenuPage();
+});
+
+// Close modal when the (x) is clicked
+closeModal.addEventListener("click", function () {
+    modal.style.display = "none";
+});
+
+// Close modal when clicking outside the image
+modal.addEventListener("click", function (event) {
+    if (event.target === modal) {
+        modal.style.display = "none";
+    }
+});
+
+renderMenuPage();

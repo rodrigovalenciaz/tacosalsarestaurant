@@ -46,15 +46,23 @@
     <!-- Menu Section -->
     <section class="container" id="menu">
         <div class="menu-gallery">
-            <div id="menu-container"></div>
-
-            <button id="prevBtn">&larr;</button>
-            <button id="nextBtn">&rarr;</button>
+            <div id="menu-container">
+                <!-- images get created and appended here -->
+            </div>
         </div>
 
         <div class="pagination">
+            <button id="prevBtn">&larr;</button>
             <span id="pageCounter"></span>
+            <button id="nextBtn">&rarr;</button>
         </div>
+
+        <!-- image modal -->
+        <div id="imageModal" class="modal">
+            <span id="closeModal">&times;</span>
+            <img id="modalImg" class="modal-content" alt="Menu Image">
+        </div>
+
     </section>
 
     <!-- Services -->

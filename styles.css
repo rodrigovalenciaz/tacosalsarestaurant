@@ -17,6 +17,12 @@ body {
     background: var(--light);
     color: var(--dark);
     line-height: 1.6;
+
+    background-image: url(assets/uploads/background.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 a {
@@ -29,20 +35,15 @@ img {
     display: block;
 }
 
-.container {
-    max-width: var(--max-width);
-    margin: auto;
-    padding: 2rem 1rem;
-}
-
 header {
     background: #fff;
     border-bottom: 1px solid #eee;
 }
 
-.taco-salsa-logo {
-    max-width: 200px;
-    height: auto;
+nav ul {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
 }
 
 .nav {
@@ -54,10 +55,15 @@ header {
     margin: auto;
 }
 
-nav ul {
-    display: flex;
-    gap: 1.5rem;
-    list-style: none;
+.container {
+    max-width: var(--max-width);
+    margin: auto;
+    padding: 2rem 1rem;
+}
+
+.taco-salsa-logo {
+    max-width: 200px;
+    height: auto;
 }
 
 /* Hero Section */
@@ -75,7 +81,7 @@ nav ul {
 
     background-size: cover;
     /* background-position: top; */
-    background-position: center 60%;
+    background-position: center;
     background-repeat: no-repeat;
 
     background-attachment: fixed;
@@ -187,6 +193,31 @@ button{
     #img2{
         display:none;
     }
+}
+
+/* Image Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 90%;
+}
+
+#closeModal {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
 }
 
 /* Services */

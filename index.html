@@ -2,101 +2,107 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Taco Salsa Mexican Restaurant</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-
-    <!-- Header / NAV -->
     <header>
-        <div class="nav">
-            <a href="index.html"><img src="/assets/uploads/taco-salsa-logo.png" alt="Company Logo" class="taco-salsa-logo"></a>
+        <div class="wrap">
             <nav>
-                <ul>
-                    <li><a href="#menu">Menu</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#social-media">Find Us</a></li>
-                </ul>
+                <div class="logo">Taco Salsa Mexican Restaurant</div>
+                <div class="tabs">
+                    <button data-v="home" class="on">Home</button>
+                    <button data-v="catering">School Catering</button>
+                    <button data-v="board">Order Board <span class="badge" id="count" hidden>0</span></button>
+                </div>
             </nav>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <h1>taste the difference</h1>
-            <p>What you do, for who, and who you help.</p>
-            <a href="tel:+15551234567" class="phone-btn">call us</a>
-        </div>
-    </section>
-
-    <!-- Social Media -->
-    <section id="social-media">
-        <div class="container">
-            <h2>Find us</h2>
-            <div class="social-media-logos">
-                <a href="#">Facebook</a>
-                <a href="#">Instagram</a>
+    <main class="wrap">
+        <!-- home -->
+        <div class="view on" id="home">
+            <div class="hero">
+                <h1>Good Mexican food, <br>taste the difference.</h1>
+                <p class="lead">Order for delivery, or let us feed your school with our catering service.<!-- --></p> 
+                <div class="row">
+                    <a class="btn" id="dd" href="https://www.doordash.com/store/taco-salsa-yuma-44291225/108797749/" target="_blank" rel="noopener">Order on DoorDash</a>
+                    <button class="btn alt" data-v="catering">School catering</button>
+                </div>
             </div>
+            <section>
+                <h2>Favorites</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3></h3>
+                        <p></p>
+                        <div class="price"></div>
+                    </div>
+                    <div class="card">
+                        <h3></h3>
+                        <p></p>
+                        <div class="price"></div>
+                    </div>
+                    <div class="card">
+                        <h3></h3>
+                        <p></p>
+                        <div class="price"></div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <h2>Hours &amp; Contract</h2>
+                <p class="">Monday-Sunday time phone address</p>
+            </section>
         </div>
-    </section>
 
-    <!-- Menu Section -->
-    <section class="container" id="menu">
-        <div class="menu-gallery">
-            <div id="menu-container">
-                <!-- images get created and appended here -->
-            </div>
+        <!-- Catering -->
+        <div class="view" id="catering">
+            <section>
+                <h2>School Catering</h2>
+                <p class="lead" style="margin-bottom:20px">Request a delivery for your school. Our team gets an intant altert.</p>
+                <div class="card">
+                    <form id="f">
+                        <label>School name <input name="school" required></label>
+                        <label>Contact name <input name="contact" required></label>
+                        <label>Phone number <input name="phone" type="tel" required></label>
+                        <label>Number of lunches <input name="headcount" type="number" min="1" required></label>
+                        <label>Delivery time <input name="time" type="time" required></label>
+                        <label class="full">What would you like? <textarea name="items" rows="3" required placeholder="e.g 3 dozen roll tacos, 5 Bean & Cheese Burritos"></textarea></label>
+                        <label class="full">Notes / allergies <textarea name="notes" rows="2"></textarea></label>
+                        <div class="full">
+                            <button class="btn" type="submit">Submit request</button> <span id="msg" class="muted"></span>
+                        </div>
+                    </form>
+                </div>
+            </section>
         </div>
 
-        <div class="pagination">
-            <button id="prevBtn">&larr;</button>
-            <span id="pageCounter"></span>
-            <button id="nextBtn">&rarr;</button>
+        <!-- Board -->
+        <div class="view" id="board">
+            <section>
+                <h2>Catering Order Board</h2>
+                <p class="muted" style="margin-bottom:14px">Live log of school orders. Updates instantly for everyone who is logged in. </p>
+                <div class="alert" id="alert"></div>
+                <div class="filters">
+                    <button class="btn alt" id="notification">
+                        Enable alerts &amp; sound
+                    </button>
+                    <label class="inline">
+                        <input type="checkbox" id="hideDone" checked> Hide delivered
+                    </label>
+                    <label class="inline">I'm <input id="me" placeholder="your name">
+                    </label>
+                </div>
+                <div id="list" class="grid"></div>
+                <p class="muted" id="empty" hidden>No orders yet.</p>
+            </section>
         </div>
-
-        <!-- image modal -->
-        <div id="imageModal" class="modal">
-            <span id="closeModal">&times;</span>
-            <img id="modalImg" class="modal-content" alt="Menu Image">
-        </div>
-
-    </section>
-
-    <!-- Services -->
-    <section class="container" id="services">
-        <h2>Services we offer</h2>
-        <div class="service-grid">
-            <div class="service-item">Service feature 1</div>
-            <div class="service-item">Service feature 2</div>
-            <div class="service-item">Service feature 3</div>
-        </div>
-    </section>
-
-    <!-- Call to Action -->
-    <section class="container" id="lead">
-        <div>
-            <h2>Call to action Button Order NOW</h2>
-            <p>Short, punchy description</p>
-            <a href="tel:+15551234567" class="phone-btn">call us</a>
-        </div>
-        <img src="" alt="">
-    </section>
-
-    <!-- Footer -->
+    </main>
     <footer>
-        <div class="footer-top">
-            <div class="taco-salsa-logo">LOGO</div>
-            <div>
-                <a href="#">Privacy</a>
-                <a href="#">Terms</a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Company</p> <!-- update here with llc name -->
-        </div>
+        <div class="wrap">Taco Salsa Mexican Restaurant</div>
     </footer>
 
     <script src="script.js"></script>

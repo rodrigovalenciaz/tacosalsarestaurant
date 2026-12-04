@@ -34,27 +34,27 @@
             </div>
             <section>
                 <h2>Favorites</h2>
-                <div class="grid">
+                <div class="grid" style="margin-top:14px">
                     <div class="card">
-                        <h3></h3>
-                        <p></p>
-                        <div class="price"></div>
+                        <h3>Food Title</h3>
+                        <p>Description</p>
+                        <div class="price">$$</div>
                     </div>
                     <div class="card">
-                        <h3></h3>
-                        <p></p>
-                        <div class="price"></div>
+                        <h3>Food Title</h3>
+                        <p>Description</p>
+                        <div class="price">$$</div>
                     </div>
                     <div class="card">
-                        <h3></h3>
-                        <p></p>
-                        <div class="price"></div>
+                        <h3>Food Title</h3>
+                        <p>Description</p>
+                        <div class="price">$$</div>
                     </div>
                 </div>
             </section>
             <section>
                 <h2>Hours &amp; Contract</h2>
-                <p class="">Monday-Sunday time phone address</p>
+                <p class="muted">Monday-Sunday time phone address</p>
             </section>
         </div>
 
@@ -65,10 +65,12 @@
                 <p class="lead" style="margin-bottom:20px">Request a delivery for your school. Our team gets an intant altert.</p>
                 <div class="card">
                     <form id="f">
+                        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
                         <label>School name <input name="school" required></label>
                         <label>Contact name <input name="contact" required></label>
                         <label>Phone number <input name="phone" type="tel" required></label>
                         <label>Number of lunches <input name="headcount" type="number" min="1" required></label>
+                        <label>Delivery date <input name="date" type="date" required></label>
                         <label>Delivery time <input name="time" type="time" required></label>
                         <label class="full">What would you like? <textarea name="items" rows="3" required placeholder="e.g 3 dozen roll tacos, 5 Bean & Cheese Burritos"></textarea></label>
                         <label class="full">Notes / allergies <textarea name="notes" rows="2"></textarea></label>

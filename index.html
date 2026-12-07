@@ -85,21 +85,31 @@
         <!-- Board -->
         <div class="view" id="board">
             <section>
-                <h2>Catering Order Board</h2>
-                <p class="muted" style="margin-bottom:14px">Live log of school orders. Updates instantly for everyone who is logged in. </p>
-                <div class="alert" id="alert"></div>
-                <div class="filters">
-                    <button class="btn alt" id="notification">
-                        Enable alerts &amp; sound
-                    </button>
-                    <label class="inline">
-                        <input type="checkbox" id="hideDone" checked> Hide delivered
-                    </label>
-                    <label class="inline">I'm <input id="me" placeholder="your name">
-                    </label>
+                <!-- <div id="loginBox" class="card">
+                    <h2>Staff login</h2>
+                    <p class="muted">Sign in to view catering orders.</p>
+                    <form id="lf" class="stack">
+                        <label>Email<input id="em" type="email" autocomplete="username" required></label>
+                        <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+                        <div><button class="btn" type="submit">Sign in</button> <span id="lmsg" class="muted"></span></div>
+                    </form>
+                </div> -->
+                <div id="boardBody" >
+                    <div class="top" style="margin-bottom:12px">
+                        <h2>Catering Order Board</h2>
+                        <button class="btn alt" id="out">Sign out</button>
+                    </div>
+                    <div class="alert" id="alert"></div>
+                    <div class="filters">
+                        <button class="btn alt" id="notification">
+                            Enable alerts &amp; sound
+                        </button>
+                        <label class="inline"><input type="checkbox" id="hideDone" checked> Hide delivered</label>
+                        <label class="inline">I'm <input id="me" placeholder="your name"></label>
+                    </div>
+                    <div id="list" class="grid"></div>
+                    <p class="muted" id="empty" hidden>No orders yet.</p>
                 </div>
-                <div id="list" class="grid"></div>
-                <p class="muted" id="empty" hidden>No orders yet.</p>
             </section>
         </div>
     </main>

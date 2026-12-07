@@ -11,14 +11,21 @@ var LABEL = {
     delivered: 'Delivered'
 };
 
-var db = null, orders = [], first = true, soundOn = false;
+// var db = null, orders = [], first = true, soundOn = false;
+
+var orders = [
+    { id: 4, school: 'Palm Grove Academy', contact: 'Mr. Ortiz', phone: '555-0104',
+      headcount: 80, date: '2026-12-03', time: '11:00',
+      items: '80 taco plates', notes: '',
+      status: 'delivered', assignee: 'Jordan' }
+];
 
 function show(v) {
-    document.querySelectorAll('.tabs button').forEach(function (b){
-        b.classList.toggle('on', b.dataset.v===v);
-    });
     document.querySelectorAll('.view').forEach(function (e){
         e.classList.toggle('on', e.id===v);
+    });
+    document.querySelectorAll('.tabs button').forEach(function (b){
+        b.classList.toggle('on', b.dataset.v===v);
     });
     window.scrollTo(0,0);
 }
@@ -36,31 +43,31 @@ document.querySelectorAll('[data-go]').forEach(function (b){
 });
 
 try {
-    $('#me').value = localStorage.getItem('me')||''
-}catch(e){}
+    $('#me').value = localStorage.getItem('me') || ''
+} catch(e){}
 
 $('#me').onchange = function (e) {
     try{localStorage.setItem('me', e.target.value)}
     catch(_){}
 };
 
-function beep(){
-    try{
-        var c = new(window.AudioContext || window.webkitAudioContext)(),
-        o = c.createOscillator(), 
-        g = c.createGain();
-        o.connect(g);
-        g.connect(c.destination);
-        o.frequency.value = 880;
-        g.gain.value = .15;
-        o.start();
-        o.stop(c.currentTime+ .35)
-    } catch(e){}
-}
+// function beep(){
+//     try{
+//         var c = new(window.AudioContext || window.webkitAudioContext)(),
+//         o = c.createOscillator(), 
+//         g = c.createGain();
+//         o.connect(g);
+//         g.connect(c.destination);
+//         o.frequency.value = 880;
+//         g.gain.value = .15;
+//         o.start();
+//         o.stop(c.currentTime+ .35)
+//     } catch(e){}
+// }
 
 $('#notification').onclick = async function () {
-    soundOn = true; 
-    beep ();
+    // soundOn = true; 
+    // beep ();
     
     try {if ('Notification' in window) await Notification.requestPermission()
     } catch(e){}
@@ -69,15 +76,15 @@ $('#notification').onclick = async function () {
 
 function newAlert(o) {
     var a = $('#alert');
-    a.textContent = 'New order: ' + o.school + ' . ' + o.headcount + ' people. ' + o.date + '' + o.time;
+    a.textContent = 'New order: ' + o.school + ' . ' + o.headcount + ' people. ' + o.date + ' ' + o.time;
     a.classList.add('show');
 
-    if (soundOn === true) {
-        beep();
-    }
+    // if (soundOn === true) {
+    //     beep();
+    // }
 
     try {
-        if ('Notification' in window && Notification.permission === 'granted')new Notification('New school catering oder', {
+        if ('Notification' in window && Notification.permission === 'granted')new Notification('New school catering order', {
             body: o.school + ' - ' + o.headcount + ' people'
         })
     } catch(e) {}
@@ -87,7 +94,7 @@ function render() {
     var hide = $('#hideDone').checked;
     var list = orders
         .filter(function(o) { return !hide || o.status !== 'delivered' })
-        .sort(function(a,b) { return (a.date + a.time).localCompare(b.date + b.time) });
+        .sort(function(a,b) { return (a.date + a.time).localeCompare(b.date + b.time) });
     var box = $('#list');
     box.textContent = '';
 
@@ -115,17 +122,20 @@ function render() {
         t.append(h, m);
 
         var p = document.createElement('span');
-        p.className = 'pills- ' + o.status; 
+        p.className = 'pill s- ' + o.status; 
         p.textContent = LABEL[o.status] || o.status;
 
+        var top = document.createElement('div');
+        top.className = 'top';
         top.append(t,p);
+
         var it = document.createElement('div');
         it.textContent = o.items;
 
         c.append(top, it);
         if (o.notes) {
             var nn = document.createElement('div');
-            nn.className = 'meta' // same
+            nn.className = 'meta'
             nn.textContent = 'Notes: ' + o.notes;
             c.append(nn)
         }
@@ -142,9 +152,9 @@ function render() {
 
         var i = STAT.indexOf(o.status);
         if (i < STAT.length -1) {
-            var b = document.createElement('bitton');
+            var b = document.createElement('button');
             b.className = 'btn';
-            b.textContent = 'Mark' + LABEL[STAT[i + 1]].toLowerCase();
+            b.textContent = 'Mark ' + LABEL[STAT[i + 1]].toLowerCase();
             b.onclick = function() {
                 upd(o.id, {status: STAT[i + 1]})
             };
@@ -171,11 +181,10 @@ function render() {
 $('#hideDone').onchange = render;
 
 async function upd(id, d) {
-    try {
-        await db.collection('orders').doc(id).update(d)
-    } catch(e) {
-        alert('Could not save change.')
-    }
+    orders.forEach(function(o) {
+        if (o.id === id) Object.assign(o, d);
+    });
+    render();
 }
 
 $('#f').onsubmit = async function(e) {
@@ -183,25 +192,18 @@ $('#f').onsubmit = async function(e) {
     
     var msg = $('#msg');
 
-    if (!db) {
-        msg.textContent = 'Ordering is unavailable right now. Please call us.';
-        return
-    }
-
     var d = Object.fromEntries(new FormData(e.target));
+    d.id = Date.now();
     d.status = 'new'; 
     d.createdAt = Date.now();
     d.assignee = '';
 
-    try {
-        await db.collection('orders').doc('o' + d.createdAt).set(d);
-        e.target.reset();
-        msg.textContent = 'Thank you! Your request was sent.'
-    }
-    catch(err) {
-        msg.textContent = 'Something went wrong. Please call us.'
-    };
-
-
+    orders.push(d);
+    e.target.reset();
+    msg.textContent = 'Thank you! Your request was sent.';
+    newAlert(d);
+    render();
 }
+
+render();
 

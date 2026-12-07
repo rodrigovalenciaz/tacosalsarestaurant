@@ -113,6 +113,11 @@ h1 {
     margin: 0 0 6px;
 }
 
+h2 {
+    font-size: 26px;
+    margin: 0 0 6px;
+}
+
 .lead {
     color: var(--mute);
     font-size: 18px;
@@ -178,17 +183,17 @@ section  {
     color: var(--accent);
 }
 
-.sans, label, input, select, textarea {
+label, input, select, textarea {
     font-family: system-ui, sans-serif;
 }
 
-form {
+#f {
     display: grid;
     gap: 14px;
     grid-template-columns: 1fr 1fr;
 }
 
-form.full {
+#f.full {
     grid-column: 1/-1;
 }
 
@@ -212,7 +217,7 @@ input, select, textarea {
 
 /* RESPONSIVE */
 @media (max-width: 560px) {
-    form {
+    #f {
         grid-template-columns: 1fr
     }
 }
@@ -297,6 +302,12 @@ input, select, textarea {
     color: var(--mute);
     font-family: system-ui, sans-serif;
     font-size: 14px;
+}
+
+.stack {
+    display: grid;
+    gap: 12px;
+    margin-top: 14px;
 }
 
 footer {

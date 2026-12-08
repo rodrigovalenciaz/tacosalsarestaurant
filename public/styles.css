@@ -1,5 +1,5 @@
 :root {
-    --custom-background: url(assets/uploads/background.jpg);
+    --custom-background: url(/assets/uploads/background.jpg);
     --card: #fff;
     --ink: #2a2420;
     --mute: #6f655c;

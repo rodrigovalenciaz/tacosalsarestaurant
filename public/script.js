@@ -4,21 +4,12 @@ function $(s){
 
 var STAT = ['new', 'preparing', 'ready', 'delivered'];
 
-var LABEL = {
-    new: 'New',
-    preparing: 'Preparing',
-    ready: 'Ready for pickup',
-    delivered: 'Delivered'
-};
+var LABEL = {new: 'New', preparing: 'Preparing', ready: 'Ready for pickup', delivered: 'Delivered'};
 
-// var db = null, orders = [], first = true, soundOn = false;
-
-var orders = [
-    { id: 4, school: 'Palm Grove Academy', contact: 'Mr. Ortiz', phone: '555-0104',
-      headcount: 80, date: '2026-12-03', time: '11:00',
-      items: '80 taco plates', notes: '',
-      status: 'delivered', assignee: 'Jordan' }
-];
+var orders = [];
+var first = true;
+var known = {};
+// var soundOn = false;
 
 function show(v) {
     document.querySelectorAll('.view').forEach(function (e){
@@ -180,11 +171,52 @@ function render() {
 
 $('#hideDone').onchange = render;
 
-async function upd(id, d) {
-    orders.forEach(function(o) {
-        if (o.id === id) Object.assign(o, d);
+// data now lives in the database, behind the server
+async function api(url, opts) {
+    try {
+        var r = await fetch(url, opts);
+        var data = {};
+        try {data = await r.json()} catch(e) {}
+        return {ok: r.ok, status: r.status, data: data};
+    } catch(err) {
+        return {ok: false, status: 0, data: {}};
+    }
+}
+
+// ask the server for the orders, then redraw the board
+async function load() {
+    var r = await api('/api/orders');
+    if (!r.ok) return;
+    var list = r.data.orders || [];
+
+    // any ID not known is a new order, show alert.
+    if (!first) {
+        list.forEach(function(o) {
+            if (!known[o.id]) newAlert(o);
+        });
+    }
+    known = {};
+    list.forEach(function(o){
+        known[o.id] = true;
     });
+    first = false;
+
+    orders = list;
     render();
+}
+
+// tell server to change an order, than reload. 
+async function upd(id, d) {
+    d.id = id;
+    var r = await api('/api/orders', {
+        method: 'PATCH',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(d)
+    });
+    if (!r.ok) {
+        alert('Could not save change.')
+    }
+    load();
 }
 
 $('#f').onsubmit = async function(e) {
@@ -193,17 +225,21 @@ $('#f').onsubmit = async function(e) {
     var msg = $('#msg');
 
     var d = Object.fromEntries(new FormData(e.target));
-    d.id = Date.now();
-    d.status = 'new'; 
-    d.createdAt = Date.now();
-    d.assignee = '';
+    var r = await api('/api/order', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(d)
+    });
+    if (r.ok) {
+        e.target.reset();
+        msg.textContent = 'Thank you! Your request was sent.'; // change to "your order was sent?"
+        load();
+    } else {
+        msg.textContent = r.data.error || 'Something went wrong. Please call us.'; // add phone number
+    }
+};
 
-    orders.push(d);
-    e.target.reset();
-    msg.textContent = 'Thank you! Your request was sent.';
-    newAlert(d);
-    render();
-}
-
-render();
+// load once now, then check for new orders every 10 seconds. 
+load();
+setInterval(load, 10000);
 

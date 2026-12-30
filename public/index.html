@@ -14,6 +14,7 @@
                 <div class="logo">Taco Salsa Mexican Restaurant</div>
                 <div class="tabs">
                     <button data-v="home" class="on">Home</button>
+                    <button data-v="menu">Menu</button>
                     <button data-v="catering">School Catering</button>
                     <button data-v="board">Order Board <span class="badge" id="count" hidden>0</span></button>
                 </div>
@@ -25,30 +26,34 @@
         <!-- home -->
         <div class="view on" id="home">
             <div class="hero">
-                <h1>Good Mexican food, <br>taste the difference.</h1>
+                <h1><img src="/assets/uploads/logo.png" alt="Taco Salsa Logo" class="hero-logo" width="400" height="200"></h1>
                 <p class="lead">Order for delivery, or let us feed your school with our catering service.<!-- --></p> 
                 <div class="row">
                     <a class="btn" id="dd" href="https://www.doordash.com/store/taco-salsa-yuma-44291225/108797749/" target="_blank" rel="noopener">Order on DoorDash</a>
                     <button class="btn alt" data-v="catering">School catering</button>
+                    <button class="btn alt" data-v="menu">View menu</button>
                 </div>
             </div>
             <section>
                 <h2>Favorites</h2>
                 <div class="grid" style="margin-top:14px">
                     <div class="card">
-                        <h3>Food Title</h3>
-                        <p>Description</p>
-                        <div class="price">$$</div>
+                        <img src="/assets/uploads/favorite1.png" alt="Roll Tacos" width="400" height="300">
+                        <h3>Special #3 - Dozen Plain Sonoran Tacos</h3>
+                        <p>Twelve Sonoran-style tacos made with soft flour tortillas, lightly fried for a golden, crispy bite on the outside while staying tender inside. Choose from shredded beef, chicken, potato, or bean & cheese. A perfect shareable favorite </p>
+                        <div class="price">$23.99</div>
                     </div>
                     <div class="card">
-                        <h3>Food Title</h3>
-                        <p>Description</p>
-                        <div class="price">$$</div>
+                        <img src="/assets/uploads/favorite2.png" alt="Carne Asada Fries" width="400" height="300">
+                        <h3>Carne Asada Fries</h3>
+                        <p>Golden crispy fries topped with juicy seasoned carne asada, melted cheese, creamy sour cream, fresh guacamole, and pico de gallo. Loaded, rich, and packed with flavor.</p>
+                        <div class="price">$15.99</div>
                     </div>
                     <div class="card">
-                        <h3>Food Title</h3>
-                        <p>Description</p>
-                        <div class="price">$$</div>
+                        <img src="/assets/uploads/favorite3.png" alt="Carne Asada Plate" width="400" height="300">
+                        <h3>Carne Asada Plate - Guacamole</h3>
+                        <p>Carne asada with guacamole alongside your choice of corn or flour tortillas.</p>
+                        <div class="price">$18.99</div>
                     </div>
                 </div>
             </section>
@@ -58,6 +63,25 @@
             </section>
         </div>
 
+        <div class="view" id="menu">
+            <section>
+                <h2>Menu</h2>
+
+                <div class="menu-tabs" id="menuTabs"></div>
+                <div class="menu-nav">
+                    <button class="btn alt" id="menuPrev">Previous</button>
+                    <span id="menuCount" class="muted"></span>
+                    <button class="btn alt" id="menuNext">Next</button>
+                </div>
+                <p class="muted">Tap a page to see it full size.</p>
+                
+                <a id="menuLink" class="menu-page" href="#" target="_blank" rel="noopener">
+                    <img id="menuImg" width="700" height="900" decoding="async" alt="">
+                </a>
+
+                
+            </section>
+        </div>
         <!-- Catering -->
         <div class="view" id="catering">
             <section>
@@ -118,6 +142,7 @@
     </footer>
 
     <script src="/script.js"></script>
+    <script src="/menu.js"></script>
 
 </body>
 </html>

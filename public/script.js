@@ -12,6 +12,8 @@ var known = {};
 // var soundOn = false;
 
 function show(v) {
+    if (v === 'menu' && typeof openMenu === 'function') openMenu();
+    
     document.querySelectorAll('.view').forEach(function (e){
         e.classList.toggle('on', e.id===v);
     });
